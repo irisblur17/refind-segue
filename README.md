@@ -6,6 +6,8 @@ A monochrome theme for [rEFInd](https://www.rodsbooks.com/refind/). A short whit
 
 [Download ZIP](https://github.com/irisblur17/refind-segue/archive/refs/heads/main.zip) · [Install](#install) · [Optional toolbar](#optional-toolbar) · [Credits](CREDITS.md)
 
+On Arch Linux, [Segue for Plymouth](https://github.com/irisblur17/plymouth-segue) carries the same monochrome design through disk unlock and boot.
+
 ## More systems
 
 Arch Linux, Ubuntu, NixOS, Fedora and Windows 11, with NixOS selected.
