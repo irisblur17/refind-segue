@@ -24,40 +24,50 @@ All four screenshots show rEFInd 0.14.2 running in QEMU with UEFI at 3840 × 216
 
 ## Install
 
-Start with a working rEFInd installation. Back up the active `refind.conf` before editing it.
+Back up your active `refind.conf` and comment out any previous theme include. Choose one installation below. All paths start in the directory containing `refind.conf`, often `EFI/refind/` on the EFI system partition.
 
-1. [Download](https://github.com/irisblur17/refind-segue/archive/refs/heads/main.zip) and extract the archive.
-2. Copy only the [`segue`](segue/) folder into `themes/` beside `refind.conf`. For example, the theme file might be at `EFI/refind/themes/segue/theme.conf`.
-3. Comment out any previous theme include. Add the following line to the main `refind.conf`, after global settings and before any `menuentry` blocks.
+### Full repository · rEFInd Themes Collection
+
+This matches the [gallery instructions](https://refindthemes.com/themes/irisblur17--refind-segue/#install). Run from the directory containing `refind.conf`.
+
+```sh
+git clone https://github.com/irisblur17/refind-segue.git themes/refind-segue
+```
+
+For a [ZIP download](https://github.com/irisblur17/refind-segue/archive/refs/heads/main.zip), rename the extracted `refind-segue-main` folder to `refind-segue` and put it in `themes/`.
+
+Add this line to `refind.conf` after the global settings and before any `menuentry` blocks.
+
+```text
+include themes/refind-segue/theme.conf
+```
+
+### Theme folder only
+
+To save space, copy just the [`segue/`](segue/) folder into `themes/` and use this line in `refind.conf`. Existing installations using this path need no changes.
 
 ```text
 include themes/segue/theme.conf
 ```
 
-To show the toolbar, add this line below the theme include in the same file.
+### Toolbar and icon size
 
-```text
-include themes/segue/toolbar.conf
-```
+The default fits 1920 × 1080 and hides the toolbar. Add any optional lines directly below the theme include in `refind.conf`. Choose at most one size preset. It changes icon sizes without changing the firmware resolution.
 
-To undo the change, remove the Segue includes and restore your previous theme settings.
+| Option | Full repository | Theme folder only |
+| --- | --- | --- |
+| Show toolbar | `include themes/refind-segue/segue/toolbar.conf` | `include themes/segue/toolbar.conf` |
+| Small screen or crowded menu | `include themes/refind-segue/segue/compact.conf` | `include themes/segue/compact.conf` |
+| 2560 × 1440 | `include themes/refind-segue/segue/1440p.conf` | `include themes/segue/1440p.conf` |
+| 3840 × 2160 | `include themes/refind-segue/segue/4k.conf` | `include themes/segue/4k.conf` |
 
-### Icon size
-
-Choose **one** size for your boot screen. Add its line below the theme include in the main `refind.conf`. These presets change icon sizes and leave the firmware resolution alone.
-
-| Boot screen | Extra line |
-| --- | --- |
-| Small screen or crowded menu | `include themes/segue/compact.conf` |
-| 1920 × 1080 | None (default) |
-| 2560 × 1440 | `include themes/segue/1440p.conf` |
-| 3840 × 2160 | `include themes/segue/4k.conf` |
+To uninstall, remove the Segue includes and restore your previous theme settings.
 
 ### Boot entries and tools
 
 - Segue leaves boot entries, scan rules and timeout settings intact. It hides labels, hints and badges. If two entries look alike, remove `label,` from `hideui` in `theme.conf`.
 - Use the arrow keys to select an entry and Enter to boot. Press F2 or Tab to see the selected loader’s options when available.
-- The [icon set](segue/icons/) covers Windows, 14 Linux distributions and a generic Linux penguin. rEFInd chooses icons from the information it finds. For a manual entry, you can specify an icon inside its existing `menuentry` block, e.g. `icon /EFI/refind/themes/segue/icons/os_arch.png`. Adjust the path to match your installation.
+- The [icon set](segue/icons/) covers Windows, 14 Linux distributions and a generic Linux penguin. rEFInd chooses icons automatically. For a manual `menuentry`, use the directory from `icons_dir` in your active `theme.conf`. For example, a full installation under `EFI/refind` uses `icon /EFI/refind/themes/refind-segue/segue/icons/os_arch.png`.
 - Both layouts replace the tool list, including the hide and restore controls. To keep your own tools, remove the `showtools` line from `theme.conf` and skip `toolbar.conf`.
 
 **If you use `csr_values` for macOS SIP**, keep your own tools as described above. Segue uses inactive `csr_rotate` entries to fill unused slots on [rEFInd builds that retain default tools](https://sourceforge.net/p/refind/discussion/general/thread/ed3185fb40/). These entries can become active with `csr_values` configured.
@@ -68,4 +78,4 @@ Choose **one** size for your boot screen. Add its line below the theme include i
 
 Original theme work is [MIT licensed](LICENSE). See [credits and artwork licenses](CREDITS.md) for the full list of sources, changes and third-party terms.
 
-To rebuild the included PNGs from [SVG sources](artwork/), install `rsvg-convert` from librsvg and run `sh render.sh`. Installation needs no build step.
+Both layouts work out of the box. For development, edit [`segue/theme.conf`](segue/theme.conf) or the [SVG sources](artwork/), then run `sh render.sh` with librsvg installed. It generates the root [`theme.conf`](theme.conf) and the PNGs.

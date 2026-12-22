@@ -1,7 +1,11 @@
 #!/bin/sh
-# Regenerate the tracked PNGs with librsvg. Run from any directory.
+# Regenerate the gallery configuration and tracked PNGs. Run from any directory.
 set -eu
 cd "$(dirname "$0")"
+
+# rEFInd resolves paths from its own directory and ignores nested includes.
+sed 's|themes/segue/|themes/refind-segue/segue/|g' segue/theme.conf > theme.conf
+
 mkdir -p segue/icons
 for source in artwork/*.svg artwork/icons/*.svg
 do
